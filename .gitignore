@@ -1,0 +1,10 @@
+venv/
+.venv/
+.hypothesis/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+mutants/
+.mutmut-cache
+.github/
