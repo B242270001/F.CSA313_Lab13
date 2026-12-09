@@ -1,0 +1,78 @@
+..........FF.                                                            [100%]
+================================== FAILURES ===================================
+_____________________ test_total_score_never_exceeds_100 ______________________
+
+    @given(att=st.integers(-5, 25), lab=st.integers(-5, 55), quiz1=st.integers(-5, 25),
+>          quiz2=st.integers(-5, 25), exam=st.integers(-5, 45))
+                   ^^^
+
+tests_hypothesis\test_properties.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+att = 1, lab = 50, quiz1 = 10, quiz2 = 10, exam = 30
+
+    @given(att=st.integers(-5, 25), lab=st.integers(-5, 55), quiz1=st.integers(-5, 25),
+           quiz2=st.integers(-5, 25), exam=st.integers(-5, 45))
+    @settings(max_examples=500)
+    def test_total_score_never_exceeds_100(att, lab, quiz1, quiz2, exam):
+        try:
+            total = calc.total_score(att, lab, quiz1, quiz2, exam)
+        except ValueError:
+            return
+        target(float(total))  # чиглүүлсэн PBT: нийлбэрийг ихэсгэх зүг рүү хайна
+>       assert 0 <= total <= 100
+E       assert 101 <= 100
+E       Failing test case: test_total_score_never_exceeds_100(
+E           att=1,
+E           lab=50,
+E           quiz1=10,
+E           quiz2=10,
+E           exam=30,
+E       )
+E       Highest target score: 104  (label='')
+
+tests_hypothesis\test_properties.py:134: AssertionError
+_______________________ test_total_score_error_contract _______________________
+
+    @given(att=wide, lab=wide, quiz1=wide, quiz2=wide, exam=wide)
+>   @settings(max_examples=500)
+                   ^^^
+
+tests_hypothesis\test_properties.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+att = 0, lab = 41, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @given(att=wide, lab=wide, quiz1=wide, quiz2=wide, exam=wide)
+    @settings(max_examples=500)
+    def test_total_score_error_contract(att, lab, quiz1, quiz2, exam):
+        kw = dict(att=att, lab=lab, quiz1=quiz1, quiz2=quiz2, exam=exam)
+        if _in_spec(**kw):
+            calc.total_score(**kw)  # алдаа гарах ёсгүй
+        else:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+E           Failing test case: test_total_score_error_contract(
+E               att=0,
+E               lab=41,
+E               quiz1=0,
+E               quiz2=0,
+E               exam=0,
+E           )
+
+tests_hypothesis\test_properties.py:145: Failed
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-09--9e7e06a5.patch` to add failing test cases to your code.
+=========================== short test summary info ===========================
+FAILED tests_hypothesis/test_properties.py::test_total_score_never_exceeds_100
+FAILED tests_hypothesis/test_properties.py::test_total_score_error_contract
+2 failed, 11 passed in 8.17s
