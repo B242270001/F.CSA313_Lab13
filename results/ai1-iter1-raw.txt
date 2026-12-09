@@ -1,0 +1,65 @@
+...............F......F...................F......                        [100%]
+================================== FAILURES ===================================
+______________________ test_letter_grade_rejects_string _______________________
+
+    def test_letter_grade_rejects_string():
+        with pytest.raises(ValueError):
+>           calc.letter_grade("95")
+
+tests_ai1\test_calc_ai1.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+score = '95'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+_______________________ test_gpa_rounds_to_two_decimals _______________________
+
+    def test_gpa_rounds_to_two_decimals():
+>       assert calc.gpa([95, 85, 85]) == 3.33
+E       assert 3.3333333333333335 == 3.33
+E        +  where 3.3333333333333335 = <function gpa at 0x000002228C500720>([95, 85, 85])
+E        +    where <function gpa at 0x000002228C500720> = calc.gpa
+
+tests_ai1\test_calc_ai1.py:59: AssertionError
+___________ test_total_score_out_of_range[args3-\u041b\u0430\u0431] ___________
+
+args = (0, 41, 0, 0, 0), msg = 'Лаб'
+
+    @pytest.mark.parametrize(
+        "args, msg",
+        [
+            ((-1, 0, 0, 0, 0), "Ирц"),
+            ((11, 0, 0, 0, 0), "Ирц"),
+            ((0, -1, 0, 0, 0), "Лаб"),
+            ((0, 41, 0, 0, 0), "Лаб"),
+            ((0, 0, -1, 0, 0), "Сорил"),
+            ((0, 0, 11, 0, 0), "Сорил"),
+            ((0, 0, 0, 11, 0), "Сорил"),
+            ((0, 0, 0, 0, -1), "Шалгалт"),
+            ((0, 0, 0, 0, 31), "Шалгалт"),
+        ],
+    )
+    def test_total_score_out_of_range(args, msg):
+>       with pytest.raises(ValueError, match=msg):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1\test_calc_ai1.py:116: Failed
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+=========================== short test summary info ===========================
+FAILED tests_ai1/test_calc_ai1.py::test_letter_grade_rejects_string - TypeErr...
+FAILED tests_ai1/test_calc_ai1.py::test_gpa_rounds_to_two_decimals - assert 3...
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_out_of_range[args3-\u041b\u0430\u0431]
+3 failed, 46 passed in 1.09s

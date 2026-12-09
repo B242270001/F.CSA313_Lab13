@@ -1,0 +1,2 @@
+calc.py      39      0     30      0   100%
+61 passed, 5 xfailed in 1.23s

@@ -1,0 +1,5 @@
+FAILED tests_ai2/test_calc_ai2_iter2.py::test_total_score_never_exceeds_100_with_maximum_other_scores[40.01]
+FAILED tests_ai2/test_calc_ai2_iter2.py::test_total_score_never_exceeds_100_with_maximum_other_scores[41]
+FAILED tests_ai2/test_calc_ai2_iter2.py::test_total_score_never_exceeds_100_with_maximum_other_scores[45]
+FAILED tests_ai2/test_calc_ai2_iter2.py::test_total_score_never_exceeds_100_with_maximum_other_scores[50]
+4 failed, 27 passed in 1.12s
