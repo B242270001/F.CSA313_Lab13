@@ -8,3 +8,4 @@ htmlcov/
 mutants/
 .mutmut-cache
 .github/
+pynguin-report/
